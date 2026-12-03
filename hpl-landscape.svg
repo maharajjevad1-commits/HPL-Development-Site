@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" role="img" aria-label="Stylised Western Cape mountain landscape">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0a203b"/><stop offset=".58" stop-color="#274a6d"/><stop offset="1" stop-color="#547392"/></linearGradient>
+  <linearGradient id="hills" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2d506c"/><stop offset="1" stop-color="#0a243d"/></linearGradient>
+ </defs>
+ <rect width="960" height="350" fill="url(#sky)"/>
+ <path d="M0 238 65 216 130 206 174 185 221 195 266 154 318 138 359 166 406 136 456 149 499 120 539 109 587 127 624 119 660 130 699 126 753 144 800 146 856 179 904 190 960 204V350H0Z" fill="#6d8ba1" opacity=".44"/>
+ <path d="M0 265 52 253 101 239 153 245 196 218 242 231 297 202 331 217 391 206 445 215 496 191 547 200 591 191 650 214 705 211 744 233 806 225 861 251 928 254 960 274V350H0Z" fill="url(#hills)"/>
+ <path d="M0 308Q150 267 256 286T498 288Q704 274 960 307V350H0Z" fill="#0b263e"/>
+ <g fill="#d0dce6" opacity=".68">
+  <path d="M700 277h210v73H700z"/><path d="M682 274 807 208 930 274Z"/><path d="M734 232h22v-26h10v26h26v18h-58z"/>
+  <path d="M729 289h24v61h-24zM773 289h23v61h-23zM821 289h23v61h-23zM865 289h22v61h-22z" fill="#263e54"/>
+  <path d="M919 276h37v74h-37z"/><path d="M916 277 934 253 959 277Z"/>
+ </g>
+ <g fill="#061a2b" opacity=".8"><path d="M659 318l18-77 20 77zM676 313l18-51 17 51zM926 334l15-81 18 81zM613 321l13-49 16 49z"/></g>
+</svg>

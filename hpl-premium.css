@@ -1,0 +1,123 @@
+/* HPL premium visual refresh | isolated presentation layer, 2026-12-02.
+   No auth, database, fixtures, results, or scoring logic changed. */
+:root { --hpl-night:#06182d; --hpl-ink:#0d2947; --hpl-gold:#d9ad4c; --hpl-blue:#164d7f; }
+body {
+  background:radial-gradient(ellipse 80% 42% at 88% 0%,rgba(28,88,125,.40),transparent 75%),
+    linear-gradient(160deg,#06182e 0%,#0a2946 54%,#061a31 100%) !important;
+  background-attachment:fixed !important;
+  color:#122d4b !important;
+}
+.topline { height:3px;background:linear-gradient(90deg,#bc8f3d,#f2d27d,#bc8f3d) !important; }
+.hero { isolation:isolate;position:relative;overflow:hidden;min-height:232px;
+  padding-top:35px;padding-bottom:34px;
+  background:linear-gradient(105deg,#06172b 0%,#092444 55%,#155073 100%) !important;
+  border-bottom:1px solid rgba(219,177,81,.26) !important;
+}
+.hero::before {content:"";pointer-events:none;position:absolute;z-index:-1;inset:0;
+  background:linear-gradient(124deg,transparent 0 43%,rgba(110,174,213,.065) 43% 51%,transparent 51% 69%,rgba(124,186,220,.075) 69% 76%,transparent 76%),
+   radial-gradient(ellipse 28% 75% at 94% 24%,rgba(77,139,186,.14),transparent);
+}
+.hero::after {content:"";pointer-events:none;position:absolute;right:14%;bottom:-95px;height:370px;width:370px;
+  background:url('assets/4bb8b5da2172b53a.png') center/contain no-repeat;
+  opacity:.11;filter:grayscale(1) brightness(2.5);transform:rotate(-8deg);
+}
+.hero-in {position:relative;z-index:1;gap:23px;max-width:1240px;margin:auto;}
+.brand-logo {width:82px;height:94px;flex:none;border-radius:23px 23px 32px 32px !important;
+  border:2px solid var(--hpl-gold) !important;
+  background-color:rgba(255,255,255,.035) !important;
+  background-size:74% !important;
+  box-shadow:0 10px 32px rgba(0,0,0,.15) !important;
+}
+.hero .kicker {color:#d4e4f1 !important;letter-spacing:.24em;font-size:11px;}
+.hero h1 {font-size:clamp(32px,4.1vw,53px);line-height:1.04;letter-spacing:-.045em;max-width:680px;
+ text-shadow:0 4px 18px rgba(0,0,0,.12);}
+.hero-brandstack {gap:11px;}
+.hero .hpl-wordmark {height:32px;max-width:230px;object-position:left;opacity:.9;
+  filter:brightness(0) invert(1) drop-shadow(0 1px 3px rgba(0,0,0,.2));margin:0;}
+.hero p {font-size:13px !important;color:#e0eaf3 !important;letter-spacing:.02em;}
+.hero .btn.ghost {background:rgba(4,20,38,.30) !important;color:#fff !important;
+  border:1px solid rgba(227,189,100,.86) !important;border-radius:14px;
+  padding:12px 18px;font-weight:800;
+}
+.navarea {background:rgba(5,19,36,.96) !important;border-bottom:1px solid rgba(220,177,87,.55) !important;
+  backdrop-filter:blur(14px);box-shadow:0 8px 26px rgba(0,0,0,.16) !important;}
+.navbar {gap:11px;padding-top:15px;padding-bottom:15px;}
+.nav-btn {border-radius:12px;padding:12px 15px;font-weight:760;color:#e7eff7 !important;letter-spacing:-.012em;}
+.nav-btn.active {background:#fff !important;color:#0a2946 !important;box-shadow:0 5px 17px rgba(0,0,0,.16);}
+.nav-btn:hover:not(.active) {background:rgba(255,255,255,.12) !important;}
+.nav-btn:focus-visible,.btn:focus-visible,button:focus-visible,a:focus-visible {outline:3px solid #e5b84d;outline-offset:2px;}
+.pill.top {background:#dbe8f7 !important;color:#133454 !important;letter-spacing:.04em;}
+.main {padding-top:32px;}
+#connection-status {background:#eaf2f9 !important;color:#224866 !important;
+  box-shadow:0 4px 15px rgba(0,0,0,.10);border:1px solid rgba(255,255,255,.24);border-radius:10px;}
+.bigintro {position:relative;isolation:isolate;overflow:hidden;min-height:228px;
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  padding:35px 39px !important;
+  background:linear-gradient(90deg,#071c32 0%,#071c32 24%,rgba(7,28,50,.98) 36%,rgba(8,32,56,.90) 49%,rgba(8,32,56,.40) 71%,rgba(6,29,50,.14) 100%),
+    linear-gradient(rgba(8,43,79,.40),rgba(4,25,46,.56)),
+    url('assets/hpl-mountain-real.jpg') right 30% / 68% auto no-repeat !important;
+  border:1px solid rgba(201,222,235,.55) !important;
+  border-radius:20px !important;
+  box-shadow:0 20px 42px rgba(2,13,27,.18) !important;
+  backdrop-filter:none !important;
+  color:white !important;
+}
+.bigintro::before {display:none !important;}
+.bigintro .eyebrow {color:#f1c765 !important;font-size:11px;letter-spacing:.17em;}
+.bigintro h2 {color:#fff !important;font-size:clamp(27px,3vw,38px);margin:9px 0 8px;letter-spacing:-.035em;line-height:1.15;max-width:670px;}
+.bigintro p {color:#d8e7f4 !important;font-size:15px;}
+.bigintro .goldline {height:4px;width:96px;margin:19px 0 14px;
+  border-radius:3px;background:linear-gradient(90deg,#f1c765,#bd8b37) !important;}
+.bigintro .micro {color:#ecf3fa !important;max-width:480px;font-size:12px;line-height:1.6;}
+.panel,.fixture,.team-card,.leader,.stat-tile,.admin-card {background:#fff !important;
+  border:1px solid #dce5ee !important;border-radius:17px !important;
+  box-shadow:0 9px 28px rgba(1,14,33,.12) !important;backdrop-filter:none !important;}
+.panel {padding:24px;}
+.stat-tile {min-height:116px;border-top:0 !important;padding:24px 22px;
+  box-shadow:0 10px 24px rgba(1,14,33,.12) !important;}
+.stat-tile strong {font-size:37px;line-height:1.05;color:#10375e !important;font-weight:900;}
+.stat-tile span {display:block;padding-top:11px;color:#465d73 !important;letter-spacing:.05em;font-size:11px;}
+.fixture {padding:21px;}
+.fixture:hover,.team-card:hover {border-color:#9bb8d3 !important;box-shadow:0 15px 31px rgba(1,14,33,.17) !important;}
+.btn.primary {background:#155584 !important;border-color:#155584 !important;}
+.btn.primary:hover {background:#0d3b62 !important;}
+.btn.small {border-radius:9px;}
+.tbl th {background:#edf3f8 !important;color:#163e62 !important;}
+.tbl td {color:#173550 !important;}
+.tbl tr.qualify td {background:#e0f4e8 !important;}
+.qualified {background:#d9f2e4 !important;color:#14583c !important;}
+.page-head h2 {color:#fff !important;}
+.page-head p {color:#d9e5ee !important;}
+.footer {border-top:1px solid rgba(219,173,76,.55) !important;background:#06172b !important;}
+/* Keep public-only styles away from the separate scorer and preserve phone readability. */
+@media (max-width:760px) {
+ .hero {min-height:0;padding:24px 15px 26px;}
+ .hero::after {right:-95px;bottom:-70px;height:245px;width:245px;opacity:.065;}
+ .hero-in {gap:13px;}
+ .brand-logo {width:56px;height:66px;border-radius:16px 16px 21px 21px !important;}
+ .hero h1 {font-size:clamp(24px,6vw,36px);}
+ .hero .hpl-wordmark {display:none !important;}
+ .navbar {gap:3px;padding-top:10px;padding-bottom:10px;}
+ .nav-btn {font-size:12px;padding:10px 11px;}
+ .bigintro {min-height:195px;padding:25px 21px !important;
+   background:linear-gradient(90deg,rgba(7,27,47,.98),rgba(7,27,47,.90) 60%,rgba(7,27,47,.63)),linear-gradient(rgba(6,36,68,.32),rgba(2,23,46,.55)),url('assets/hpl-mountain-real.jpg') center 42% / cover no-repeat !important;}
+ .bigintro h2 {font-size:26px;}
+ .bigintro p {font-size:13px;}
+ .bigintro .micro {font-size:11px;}
+ .panel {padding:18px;}
+ .stat-tile {min-height:102px;padding:17px;}
+ .stat-tile strong {font-size:30px;}
+}
+@media (prefers-reduced-motion:reduce){.team-card,.fixture,.btn{transition:none !important;}}
+
+/* HPL mountain hero polish. Hide duplicate wordmark in the header. */
+.hero .hpl-wordmark {display:none !important;}
+
+/* HPL mountain photo: zoom out on desktop */
+@media (min-width: 761px) {
+  .bigintro {
+    background-size: auto, auto, 65% auto !important;
+    background-position: center, center, right center !important;
+  }
+}
+
