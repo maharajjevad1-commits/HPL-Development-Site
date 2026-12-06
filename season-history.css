@@ -1,0 +1,43 @@
+
+/* Phase 1 season picker: intentionally subtle and responsive. */
+
+.hpl-season-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 700;
+  color: #dbe8f5;
+}
+
+.hpl-season-picker select {
+  max-width: 210px;
+  border: 1px solid #a9bacb;
+  border-radius: 9px;
+  background: #fff;
+  color: #153352;
+  padding: 8px 9px;
+  font: inherit;
+}
+
+.hpl-archive-indicator {
+  color: #ffe4a1;
+  background: #213a58;
+  border: 1px solid #94783d;
+  padding: 7px;
+  border-radius: 7px;
+  font-size: 10px;
+  letter-spacing: .05em;
+}
+
+@media (max-width: 760px) {
+  .hpl-season-picker {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hpl-season-picker select {
+    max-width: 74vw;
+  }
+}
