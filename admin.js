@@ -101,7 +101,76 @@ function renderSettings(){return `<section class="panel"><h3>League settings</h3
   <p class="footnote">Season creation is disabled until the archive safety checks and button connection are complete.</p>
 </section>
 <section class="panel"><h3>Backups & sharing</h3><p>Download a backup after match days and before imports. Backups include records and photo links. Keep a separate copy of uploaded image files for a complete archive.</p><div class="actions"><button class="btn" id="backup-export">Export JSON backup</button><button class="btn" id="settings-readonly">Copy website link</button><label class="btn">Restore JSON backup<input type="file" id="backup-import" accept=".json,application/json" hidden></label></div><p class="footnote">Restoring a backup replaces the shared records for everyone.</p></section>`;}
-function bindSection(){const ws=$('#admin-work');if(section==='competition'){ws.querySelector('#competition-form').onsubmit=e=>{e.preventDefault();saveCompetitionForm(false);};ws.querySelector('#competition-lock')?.addEventListener('click',()=>saveCompetitionForm(true));}if(section==='teams'){ws.querySelector('#team-form').onsubmit=saveTeam;ws.querySelector('#team-cancel')?.addEventListener('click',()=>{editingTeam=null;renderAdmin()});}if(section==='players'){ws.querySelector('#player-form').onsubmit=savePlayer;ws.querySelector('#player-cancel')?.addEventListener('click',()=>{editingPlayer=null;renderAdmin()});}if(section==='fixtures'){ws.querySelector('#fixture-form').onsubmit=saveFixture;ws.querySelector('#fixture-cancel')?.addEventListener('click',()=>{editingFixture=null;renderAdmin()});ws.querySelector('#fixture-status').onchange=e=>{$('#result-section').classList.toggle('hidden',e.target.value!=='done')};ws.querySelector('#add-performance').onclick=()=>{$('#performance-rows').insertAdjacentHTML('beforeend',performanceHtml())};}if(section==='content'){ws.querySelector('#news-form').onsubmit=async e=>{e.preventDefault();const fm=e.target;try{const image=await fileImg(field(fm,'image').files[0]);(app.data.news??=[]).push({id:uid('n'),title:val(fm,'title').trim(),date:val(fm,'date'),body:val(fm,'body').trim(),image:image||''});if(!await app.save())return;renderAdmin();app.toast('Article published');}catch(ex){app.toast(ex.message)}};ws.querySelector('#awards-form').onsubmit=async e=>{e.preventDefault();app.data.manualAwards=app.data.manualAwards||{};app.data.manualAwards.cultHero=val(e.target,'cultHero');if(!await app.save())return;app.toast('Award settings updated');};}if(section==='settings'){ws.querySelector('#league-form').onsubmit=async e=>{e.preventDefault();app.data.leagueName=val(e.target,'leagueName').trim();app.data.season=val(e.target,'season').trim();if(!await app.save())return;renderAdmin();app.toast('League settings saved')};$('#settings-readonly').onclick=exportReadOnly;$('#backup-export').onclick=exportBackup;$('#backup-import').onchange=importBackup;}}
+function bindSection(){const ws=$('#admin-work');if(section==='competition'){ws.querySelector('#competition-form').onsubmit=e=>{e.preventDefault();saveCompetitionForm(false);};ws.querySelector('#competition-lock')?.addEventListener('click',()=>saveCompetitionForm(true));}if(section==='teams'){ws.querySelector('#team-form').onsubmit=saveTeam;ws.querySelector('#team-cancel')?.addEventListener('click',()=>{editingTeam=null;renderAdmin()});}if(section==='players'){ws.querySelector('#player-form').onsubmit=savePlayer;ws.querySelector('#player-cancel')?.addEventListener('click',()=>{editingPlayer=null;renderAdmin()});}if(section==='fixtures'){ws.querySelector('#fixture-form').onsubmit=saveFixture;ws.querySelector('#fixture-cancel')?.addEventListener('click',()=>{editingFixture=null;renderAdmin()});ws.querySelector('#fixture-status').onchange=e=>{$('#result-section').classList.toggle('hidden',e.target.value!=='done')};ws.querySelector('#add-performance').onclick=()=>{$('#performance-rows').insertAdjacentHTML('beforeend',performanceHtml())};}if(section==='content'){ws.querySelector('#news-form').onsubmit=async e=>{e.preventDefault();const fm=e.target;try{const image=await fileImg(field(fm,'image').files[0]);(app.data.news??=[]).push({id:uid('n'),title:val(fm,'title').trim(),date:val(fm,'date'),body:val(fm,'body').trim(),image:image||''});if(!await app.save())return;renderAdmin();app.toast('Article published');}catch(ex){app.toast(ex.message)}};ws.querySelector('#awards-form').onsubmit=async e=>{e.preventDefault();app.data.manualAwards=app.data.manualAwards||{};app.data.manualAwards.cultHero=val(e.target,'cultHero');if(!await app.save())return;app.toast('Award settings updated');};}if(section==='settings'){ws.querySelector('#league-form').onsubmit=async e=>{e.preventDefault();app.data.leagueName=val(e.target,'leagueName').trim();app.data.season=val(e.target,'season').trim();if(!await app.save())return;renderAdmin();app.toast('League settings saved')};$('#settings-readonly').onclick=exportReadOnly;$('#backup-export').onclick=exportBackup;$('#backup-import').onchange=importBackup;
+const seasonForm = ws.querySelector('#create-season-form');
+
+if (seasonForm) {
+  const createButton = seasonForm.querySelector('#create-season-button');
+  createButton.disabled = false;
+
+  seasonForm.onsubmit = async e => {
+    e.preventDefault();
+
+    const newName = val(seasonForm, 'newSeasonName').trim();
+    const oldName = app.data.season;
+
+    if (newName.length < 3 || newName.length > 100) {
+      app.toast('Enter a season name between 3 and 100 characters.');
+      return;
+    }
+
+    if (!app.cloudReady || !app.cloud) {
+      app.toast('Supabase is not connected. No changes made.');
+      return;
+    }
+
+    if (!confirm(
+      'Archive "' + oldName + '" and create "' + newName +
+      '"? This will change the active season.'
+    )) return;
+
+    if (!confirm(
+      'FINAL CONFIRMATION: Have you saved a backup and verified ' +
+      'that the current season is ready to archive?'
+    )) return;
+
+    createButton.disabled = true;
+
+    try {
+      const { data, error } = await app.cloud.rpc(
+        'hpl_create_season',
+        {
+          new_season_name: newName,
+          expected_current_season: oldName
+        }
+      );
+
+      if (error) throw error;
+
+      app.toast('Season created: ' + newName);
+
+      const loaded = await app.loadCloud();
+
+      if (!loaded) {
+        app.toast('Season created, but reload failed. Refresh the page.');
+        return;
+      }
+
+      app.render();
+      renderAdmin();
+
+      if (window.HPLSeasonHistory) {
+        await window.HPLSeasonHistory.refresh();
+      }
+
+    } catch (error) {
+      app.toast('Season creation failed: ' + error.message);
+    } finally {
+      createButton.disabled = false;
+    }
+  };
+}
+}}
 const fileImg=async file=>{if(!file||!file.size)return null;return new Promise((resolve,reject)=>{const fr=new FileReader();fr.onerror=()=>reject(new Error('Could not read image'));fr.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('Unsupported image'));img.onload=()=>{const max=420,ratio=Math.min(1,max/Math.max(img.width,img.height));const can=document.createElement('canvas');can.width=Math.round(img.width*ratio);can.height=Math.round(img.height*ratio);can.getContext('2d').drawImage(img,0,0,can.width,can.height);can.toBlob(async blob=>{try{resolve(await app.uploadImage(blob));}catch(error){reject(error);}},'image/jpeg',.76);};img.src=fr.result};fr.readAsDataURL(file);});};
 const uid=()=>crypto.randomUUID();
 async function saveTeam(e){e.preventDefault();const fm=e.target;try{let t=app.team(editingTeam);let logo=await fileImg(field(fm,'logo').files[0]);if(!t){t={id:uid('t')};app.data.teams.push(t);}t.name=val(fm,'name').trim();t.code=val(fm,'code').trim().toUpperCase();t.icon=val(fm,'icon')||'🏏';t.deductions=Math.max(0,parseInt(val(fm,'deductions'))||0);if(logo)t.logo=logo;editingTeam=null;if(!await app.save())return;renderAdmin();app.toast('Team saved');}catch(ex){app.toast(ex.message);}}
